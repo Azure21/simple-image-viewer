@@ -1,0 +1,305 @@
+.iv-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  z-index: 9999;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  overflow: hidden;
+}
+
+.iv-overlay.iv-grabbing {
+  cursor: grabbing;
+}
+
+/* Title bar cover - full width, pointer-events: none lets traffic lights through */
+.iv-topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 38px;
+  background: #000;
+  pointer-events: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.iv-overlay.iv-light .iv-topbar {
+  border-bottom-color: var(--background-modifier-border);
+}
+
+/* Filename label in title bar */
+.iv-top-label {
+  position: fixed;
+  top: 0;
+  left: 78px;
+  right: 0;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  pointer-events: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 60px;
+}
+
+.iv-overlay.iv-light .iv-top-label {
+  color: var(--text-faint);
+}
+
+/* Main background below title bar */
+.iv-main-bg {
+  position: fixed;
+  top: 38px;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh - 38px);
+  background: #000;
+  pointer-events: none;
+}
+
+/* Image */
+.iv-overlay img.iv-main-img {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: none;
+  max-height: none;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* Interactive children */
+.iv-overlay .iv-sidebar,
+.iv-overlay .iv-toolbar {
+  pointer-events: auto;
+}
+
+/* Staggered slide-in animation */
+@keyframes iv-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Sidebar - transparent */
+.iv-sidebar {
+  position: fixed;
+  top: 38px;
+  left: 0;
+  width: 140px;
+  height: calc(100vh - 38px);
+  background: transparent;
+  z-index: 10001;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 8px 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.iv-sidebar.iv-sidebar-hidden {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.iv-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.iv-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+}
+
+/* Thumbnails - glass style */
+.iv-thumb-item {
+  position: relative;
+  margin: 4px 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 0.15s, box-shadow 0.15s;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.iv-thumb-item:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.iv-thumb-item.iv-thumb-active {
+  border-color: rgba(100, 160, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(100, 160, 255, 0.3), 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.iv-thumb-item img {
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+
+.iv-thumb-label {
+  position: absolute;
+  bottom: 4px;
+  right: 4px;
+  background: rgba(0, 0, 0, 0.7);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  line-height: 1.4;
+}
+
+/* Toolbar - dark mode */
+.iv-toolbar {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  background: rgba(18, 18, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 8px 14px;
+  z-index: 10002;
+  align-items: center;
+}
+
+.iv-toolbar button {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 6px 10px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 32px;
+  height: 32px;
+}
+
+.iv-toolbar button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.iv-toolbar .iv-separator {
+  width: 1px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  margin: 0 4px;
+}
+
+.iv-toolbar .iv-zoom-label {
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 12px;
+  min-width: 48px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== Light mode ===== */
+.iv-overlay.iv-light .iv-topbar,
+.iv-overlay.iv-light .iv-main-bg {
+  background: var(--background-primary);
+}
+
+.iv-overlay.iv-light .iv-sidebar::-webkit-scrollbar-thumb {
+  background: var(--background-modifier-border);
+}
+
+.iv-overlay.iv-light .iv-thumb-item {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.iv-overlay.iv-light .iv-thumb-item:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.iv-overlay.iv-light .iv-thumb-item.iv-thumb-active {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px rgba(50, 106, 236, 0.2), 0 2px 12px rgba(0, 0, 0, 0.12);
+}
+
+.iv-overlay.iv-light .iv-thumb-label {
+  background: var(--background-primary);
+  color: var(--text-muted);
+}
+
+.iv-overlay.iv-light .iv-toolbar {
+  background: var(--background-secondary);
+  border-color: var(--background-modifier-border);
+}
+
+.iv-overlay.iv-light .iv-toolbar button {
+  color: var(--text-muted);
+}
+
+.iv-overlay.iv-light .iv-toolbar button:hover {
+  background: var(--background-modifier-hover);
+  color: var(--text-normal);
+}
+
+.iv-overlay.iv-light .iv-toolbar .iv-separator {
+  background: var(--background-modifier-border);
+}
+
+.iv-overlay.iv-light .iv-toolbar .iv-zoom-label {
+  color: var(--text-faint);
+}
+
+/* Toast notification */
+.iv-toast {
+  position: fixed;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%) translateY(8px);
+  background: rgba(18, 18, 18, 0.85);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 10004;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.iv-toast.iv-toast-show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.iv-overlay.iv-light .iv-toast {
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+}

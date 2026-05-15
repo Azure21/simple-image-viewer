@@ -1,0 +1,9 @@
+{
+  "id": "simple-image-viewer",
+  "name": "Simple Image Viewer",
+  "version": "0.1.0",
+  "minAppVersion": "0.15.0",
+  "description": "Click images to view fullscreen with zoom, pan, thumbnail sidebar, dark/light mode, copy to clipboard, and save support",
+  "author": "coolmeow",
+  "isDesktopOnly": false
+}
